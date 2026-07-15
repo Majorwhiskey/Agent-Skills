@@ -65,6 +65,15 @@ curl -o code-debugger.md https://raw.githubusercontent.com/Majorwhiskey/Agent-Sk
 ### Method 3: Workspace Config (`.cursorrules` / `.github`)
 Rename a selected skill file to `.cursorrules` and place it at the root of your project to automatically guide IDE-based agents.
 
+### Method 4: Bulk Download
+Run `download-all.sh` to fetch every skill into a local `skills/` directory in one step:
+```bash
+curl -o download-all.sh https://raw.githubusercontent.com/Majorwhiskey/Agent-Skills/main/download-all.sh
+chmod +x download-all.sh
+./download-all.sh
+```
+Requires `curl` and `jq`. The script reads [`skills/index.json`](skills/index.json), the machine-readable catalog of every skill (id, category, file path, description), so it can also be used directly by other tooling.
+
 ---
 
 ## Anatomy of a Skill File
@@ -79,14 +88,13 @@ Every skill in this repository follows a standardized structure optimized for LL
 
 ---
 
-## Contributing
+## License
 
-Contributions are welcome. If you have optimized system prompts or workflows that make AI agents significantly more effective:
+Released under the [MIT License](LICENSE). Skill files may be freely used, copied, and modified, including in commercial projects.
 
-1. Fork this repository.
-2. Create a new skill file in the appropriate directory under `skills/`.
-3. Update this `README.md` file's directory table.
-4. Open a Pull Request.
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for a history of additions and changes to the catalog.
 
 ---
 

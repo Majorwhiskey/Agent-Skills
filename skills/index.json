@@ -1,0 +1,211 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Majorwhiskey/Agent-Skills/main/skills/index.json",
+  "repository": "https://github.com/Majorwhiskey/Agent-Skills",
+  "raw_base_url": "https://raw.githubusercontent.com/Majorwhiskey/Agent-Skills/main/",
+  "updated": "2026-07-15",
+  "skills": [
+    {
+      "id": "code-debugger",
+      "name": "Code Debugger",
+      "category": "Software Engineering",
+      "path": "skills/software-engineering/code-debugger.md",
+      "description": "Diagnostic workflows for root-cause analysis, tracing, and patching bugs."
+    },
+    {
+      "id": "code-refactoring",
+      "name": "Code Refactoring",
+      "category": "Software Engineering",
+      "path": "skills/software-engineering/code-refactoring.md",
+      "description": "Rules for structural improvement, design pattern application, and code quality."
+    },
+    {
+      "id": "unit-test-generator",
+      "name": "Unit Test Generator",
+      "category": "Software Engineering",
+      "path": "skills/software-engineering/unit-test-generator.md",
+      "description": "Comprehensive test suite creation including edge cases, mocks, and coverage."
+    },
+    {
+      "id": "accessibility-reviewer",
+      "name": "Accessibility Reviewer",
+      "category": "Software Engineering",
+      "path": "skills/software-engineering/accessibility-reviewer.md",
+      "description": "WCAG-referenced review of keyboard, screen reader, contrast, and form accessibility."
+    },
+    {
+      "id": "system-design-reviewer",
+      "name": "System Design Reviewer",
+      "category": "System Architecture",
+      "path": "skills/system-architecture/system-design-reviewer.md",
+      "description": "Evaluates scalability, fault tolerance, bottlenecks, and microservice topologies."
+    },
+    {
+      "id": "sql-optimizer",
+      "name": "SQL Optimizer",
+      "category": "Database Operations",
+      "path": "skills/database-operations/sql-optimizer.md",
+      "description": "Performance tuning, query plans, index analysis, and schema optimizations."
+    },
+    {
+      "id": "data-pipeline-engineer",
+      "name": "Data Pipeline Engineer",
+      "category": "Data Engineering",
+      "path": "skills/data-engineering/data-pipeline-engineer.md",
+      "description": "Idempotent ETL/ELT design, schema contracts, backfill safety, and data-quality checks."
+    },
+    {
+      "id": "ml-model-reviewer",
+      "name": "ML Model Reviewer",
+      "category": "Machine Learning",
+      "path": "skills/machine-learning/ml-model-reviewer.md",
+      "description": "Data leakage detection, metric validity, and overfitting diagnostics for ML models."
+    },
+    {
+      "id": "prompt-eval-engineer",
+      "name": "Prompt & Eval Engineer",
+      "category": "Machine Learning",
+      "path": "skills/machine-learning/prompt-eval-engineer.md",
+      "description": "Structured LLM eval design, rubric grading, and regression testing for prompts/models."
+    },
+    {
+      "id": "kubernetes-troubleshooter",
+      "name": "Kubernetes Troubleshooter",
+      "category": "DevOps & Infrastructure",
+      "path": "skills/devops-infrastructure/kubernetes-troubleshooter.md",
+      "description": "Incident response, pod crash diagnostics, ingress routing, and configuration issues."
+    },
+    {
+      "id": "cicd-pipeline-auditor",
+      "name": "CI/CD Pipeline Auditor",
+      "category": "DevOps & Infrastructure",
+      "path": "skills/devops-infrastructure/cicd-pipeline-auditor.md",
+      "description": "Build reproducibility, flaky-test triage, release gating, and rollback readiness."
+    },
+    {
+      "id": "observability-engineer",
+      "name": "Observability Engineer",
+      "category": "DevOps & Infrastructure",
+      "path": "skills/devops-infrastructure/observability-engineer.md",
+      "description": "Logging/metrics/tracing instrumentation, SLO-driven alerting, and runbook design."
+    },
+    {
+      "id": "cost-optimization-reviewer",
+      "name": "Cost Optimization Reviewer",
+      "category": "DevOps & Infrastructure",
+      "path": "skills/devops-infrastructure/cost-optimization-reviewer.md",
+      "description": "Cloud spend analysis, right-sizing, and storage tiering without sacrificing reliability."
+    },
+    {
+      "id": "security-auditor",
+      "name": "Security Auditor",
+      "category": "Security & Audits",
+      "path": "skills/security/security-auditor.md",
+      "description": "Threat modeling, OWASP verification, and secure coding review template."
+    },
+    {
+      "id": "dependency-supply-chain-auditor",
+      "name": "Dependency & Supply Chain Auditor",
+      "category": "Security & Audits",
+      "path": "skills/security/dependency-supply-chain-auditor.md",
+      "description": "CVE exposure, license compliance, and unmaintained-package risk across the dependency tree."
+    },
+    {
+      "id": "firmware-developer",
+      "name": "Firmware Developer",
+      "category": "Embedded Systems",
+      "path": "skills/embedded-systems/firmware-developer.md",
+      "description": "Bare-metal and RTOS firmware design for microcontrollers, drivers, and low-power systems."
+    },
+    {
+      "id": "pcb-hardware-debugger",
+      "name": "PCB & Hardware Debugger",
+      "category": "Embedded Systems",
+      "path": "skills/embedded-systems/pcb-hardware-debugger.md",
+      "description": "Board-level electrical diagnostics, signal integrity, and power rail analysis."
+    },
+    {
+      "id": "sensor-fusion-engineer",
+      "name": "Sensor Fusion Engineer",
+      "category": "Embedded Systems",
+      "path": "skills/embedded-systems/sensor-fusion-engineer.md",
+      "description": "Kalman/complementary filtering, observability analysis, and multi-sensor calibration."
+    },
+    {
+      "id": "dsp-engineer",
+      "name": "DSP Engineer",
+      "category": "Signal Processing",
+      "path": "skills/signal-processing/dsp-engineer.md",
+      "description": "Filter design, spectral analysis, sampling theory, and fixed-point implementation."
+    },
+    {
+      "id": "rf-systems-engineer",
+      "name": "RF Systems Engineer",
+      "category": "RF & Communications",
+      "path": "skills/rf-communications/rf-systems-engineer.md",
+      "description": "Link budgets, antenna design, modulation selection, and wireless protocol diagnostics."
+    },
+    {
+      "id": "control-systems-engineer",
+      "name": "Control Systems Engineer",
+      "category": "Control Systems",
+      "path": "skills/control-systems/control-systems-engineer.md",
+      "description": "PID and state-space controller design, stability analysis, and discretization."
+    },
+    {
+      "id": "power-electronics-designer",
+      "name": "Power Electronics Designer",
+      "category": "Power Electronics",
+      "path": "skills/power-electronics/power-electronics-designer.md",
+      "description": "Switching converter topology selection, thermal/efficiency analysis, and loop stability."
+    },
+    {
+      "id": "battery-power-management-engineer",
+      "name": "Battery & Power Management Engineer",
+      "category": "Power Electronics",
+      "path": "skills/power-electronics/battery-power-management-engineer.md",
+      "description": "Charge profiles, fuel gauging, thermal safety, and runtime estimation for battery systems."
+    },
+    {
+      "id": "hdl-fpga-designer",
+      "name": "HDL / FPGA Designer",
+      "category": "FPGA & HDL Design",
+      "path": "skills/fpga-design/hdl-fpga-designer.md",
+      "description": "Synchronous RTL design, timing closure, clock-domain crossing, and resource budgeting."
+    },
+    {
+      "id": "cad-mechanical-design",
+      "name": "CAD & Mechanical Design Assistant",
+      "category": "3D & Mechanical Design",
+      "path": "skills/3d-design/cad-mechanical-design.md",
+      "description": "Parametric CAD workflows, design for manufacturability, tolerancing, and enclosure design."
+    },
+    {
+      "id": "technical-writer-api-docs",
+      "name": "Technical Writer / API Docs",
+      "category": "Documentation & Process",
+      "path": "skills/documentation/technical-writer-api-docs.md",
+      "description": "Reference documentation, changelogs, and migration guides verified against source code."
+    },
+    {
+      "id": "incident-postmortem-writer",
+      "name": "Incident Postmortem Writer",
+      "category": "Documentation & Process",
+      "path": "skills/documentation/incident-postmortem-writer.md",
+      "description": "Blameless postmortem structure, timeline reconstruction, and owned action items."
+    },
+    {
+      "id": "rfc-design-doc-reviewer",
+      "name": "RFC / Design Doc Reviewer",
+      "category": "Documentation & Process",
+      "path": "skills/documentation/rfc-design-doc-reviewer.md",
+      "description": "Stress-tests proposals for unstated assumptions, missing alternatives, and failure modes."
+    },
+    {
+      "id": "coding-agent-working-rules",
+      "name": "Coding Agent Working Rules",
+      "category": "Engineering Discipline",
+      "path": "skills/engineering-discipline/coding-agent-working-rules.md",
+      "description": "Hard rules and operating principles for disciplined, verifiable, low-risk agent collaboration."
+    }
+  ]
+}
