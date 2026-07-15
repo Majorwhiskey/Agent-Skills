@@ -1,0 +1,69 @@
+# 🧠 Agent Skills Repo
+
+> A curated collection of production-ready, downloadable markdown (`.md`) files containing system prompts, custom instructions, and behavioral templates (skills) tailored for AI agents performing technical, engineering, and scientific tasks.
+
+---
+
+## 🚀 Overview
+
+Modern AI agents and coding assistants require structured, context-rich instructions to perform complex tasks reliably. This repository hosts a library of specialized **Agent Skills** designed to be downloaded, customized, and loaded directly into your agent's system prompt or context window. 
+
+Each skill is written in clean, hierarchical Markdown, optimized for LLM attention patterns and instruction-following capabilities.
+
+---
+
+## 📂 Skill Categories
+
+Below is the directory of available skills. Click on any skill to view and download its markdown file:
+
+| Category | Skill Name | Description | Download Link |
+| :--- | :--- | :--- | :--- |
+| **Software Engineering** | [Code Debugger](skills/software-engineering/code-debugger.md) | Diagnostic workflows for root-cause analysis, tracing, and patching bugs. | [⬇️ Download](https://raw.githubusercontent.com/Majorwhiskey/Agent-Skills/main/skills/software-engineering/code-debugger.md) |
+| | [Code Refactoring](skills/software-engineering/code-refactoring.md) | Rules for structural improvement, design pattern application, and code quality. | [⬇️ Download](https://raw.githubusercontent.com/Majorwhiskey/Agent-Skills/main/skills/software-engineering/code-refactoring.md) |
+| | [Unit Test Generator](skills/software-engineering/unit-test-generator.md) | Comprehensive test suite creation including edge cases, mocks, and coverage. | [⬇️ Download](https://raw.githubusercontent.com/Majorwhiskey/Agent-Skills/main/skills/software-engineering/unit-test-generator.md) |
+| **System Architecture** | [System Design Reviewer](skills/system-architecture/system-design-reviewer.md) | Evaluates scalability, fault-tolerance, bottlenecks, and microservice topologies. | [⬇️ Download](https://raw.githubusercontent.com/Majorwhiskey/Agent-Skills/main/skills/system-architecture/system-design-reviewer.md) |
+| **Database Operations**| [SQL Optimizer](skills/database-operations/sql-optimizer.md) | Performance tuning, query plans, index analysis, and schema optimizations. | [⬇️ Download](https://raw.githubusercontent.com/Majorwhiskey/Agent-Skills/main/skills/database-operations/sql-optimizer.md) |
+| **DevOps & Infra** | [Kubernetes Troubleshooter](skills/devops-infrastructure/kubernetes-troubleshooter.md) | Incident response, pod crashing diagnostics, ingress routing, and config issues. | [⬇️ Download](https://raw.githubusercontent.com/Majorwhiskey/Agent-Skills/main/skills/devops-infrastructure/kubernetes-troubleshooter.md) |
+| **Security & Audits** | [Security Auditor](skills/security/security-auditor.md) | Threat modeling, OWASP verification, and secure coding review template. | [⬇️ Download](https://raw.githubusercontent.com/Majorwhiskey/Agent-Skills/main/skills/security/security-auditor.md) |
+
+---
+
+## 🛠️ How to Use These Skills
+
+### Method 1: System Prompts (Recommended)
+Copy the raw content of any `.md` file and paste it into the **System Prompt** or **Developer Instructions** panel of your AI client (e.g., ChatGPT Custom Instructions, Claude Projects, Cursor Rules, or custom LangChain/AutoGen system messages).
+
+### Method 2: Dynamic Context injection
+Download the files and feed them to your agent dynamically using a bash script or code loader:
+```bash
+# Example: Download the Code Debugger skill
+curl -o code-debugger.md https://raw.githubusercontent.com/Majorwhiskey/Agent-Skills/main/skills/software-engineering/code-debugger.md
+```
+
+### Method 3: Workspace Config (`.cursorrules` / `.github`)
+Rename a selected skill file to `.cursorrules` and place it at the root of your project to automatically guide IDE-based agents.
+
+---
+
+## 📈 Anatomy of a Skill File
+
+Every skill in this repository follows a standardized structure optimized for LLMs:
+1. **Role Definition**: Establishes identity, expertise level, and primary objectives.
+2. **Behavioral Constraints**: Concrete rules of what the agent *must* and *must not* do.
+3. **Execution Steps**: Step-by-step logical workflow for the task.
+4. **Output Formats**: Specific templates, headers, and code block styles to use in responses.
+5. **Interactive Commands**: Standard input commands the agent should respond to.
+
+---
+
+## 🤝 Contributing
+
+We welcome contributions! If you have optimized system prompts or workflows that make AI agents significantly more effective:
+1. Fork this repository.
+2. Create a new skill file in the appropriate directory under `skills/`.
+3. Update this `README.md` file's directory table.
+4. Open a Pull Request.
+
+---
+
+*Made with 🧠 for the global engineering and agentic developer community.*
