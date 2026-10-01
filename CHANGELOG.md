@@ -5,6 +5,8 @@ All notable changes to this catalog are documented here. Format loosely follows 
 ## 2026-10-01
 
 ### Added
+- `install-claude-skills.sh` — installs every skill in `skills/index.json` as a Claude Code skill (`.claude/skills/<id>/SKILL.md` with frontmatter, bundles copied whole) into `.claude/skills` (project) or `~/.claude/skills` (`--user`), so anyone cloning the repo gets every skill auto-loaded by Claude Code. Documented as README "Method 5".
+- `.claude/skills/` populated in this repo itself (one folder per catalog entry, generated the same way) so Claude Code dogfoods its own catalog here.
 - **PCB & Hardware Design**: KiCad PCB Routing — a bundle skill (`skills/pcb-design/kicad-routing/`) covering professional PCB routing for KiCad 9/10: constraint planning, critical-net scripting, Freerouting/KiCadRoutingTools autorouting, ground pours and stitching, and the DRC fix loop. Moved in from the repo root and wired into the catalog.
 - "Bundle Skills" concept: `skills/index.json` entries can now be `"type": "bundle"` with a `files` array listing every file in a multi-file skill folder (SKILL.md + scripts/references/templates/tests), alongside the existing single-`.md` skills.
 

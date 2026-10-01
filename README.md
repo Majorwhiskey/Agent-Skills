@@ -75,6 +75,25 @@ chmod +x download-all.sh
 ```
 Requires `curl` and `jq`. The script reads [`skills/index.json`](skills/index.json), the machine-readable catalog of every skill (id, category, file path, description), so it can also be used directly by other tooling.
 
+### Method 5: Claude Code (`.claude/skills/`)
+If you're using [Claude Code](https://claude.com/claude-code), you don't have to copy-paste anything.
+Clone this repo and run `install-claude-skills.sh` to turn every catalog entry into a proper
+Claude Code skill (a `SKILL.md` with `name`/`description` frontmatter under its own folder,
+bundles like `kicad-routing` copied whole):
+
+```bash
+git clone https://github.com/Majorwhiskey/Agent-Skills.git
+cd Agent-Skills
+./install-claude-skills.sh            # installs into ./.claude/skills — this project only
+# or
+./install-claude-skills.sh --user     # installs into ~/.claude/skills — every project
+```
+
+Requires `jq`. Claude Code then picks these up automatically — no system prompt, no download
+step, no manual folder wrangling — and will reach for them (e.g. `kicad-routing` when asked
+to route a `.kicad_pcb`) whenever a task matches a skill's description. Re-run the script
+after pulling updates to this repo to refresh your installed copies.
+
 ---
 
 ## Bundle Skills
