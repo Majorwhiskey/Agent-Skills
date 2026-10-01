@@ -47,6 +47,7 @@ Below is the directory of available skills. Click on any skill to view and downl
 | | [Incident Postmortem Writer](skills/documentation/incident-postmortem-writer.md) | Blameless postmortem structure, timeline reconstruction, and owned action items. | [Download](https://raw.githubusercontent.com/Majorwhiskey/Agent-Skills/main/skills/documentation/incident-postmortem-writer.md) |
 | | [RFC / Design Doc Reviewer](skills/documentation/rfc-design-doc-reviewer.md) | Stress-tests proposals for unstated assumptions, missing alternatives, and failure modes. | [Download](https://raw.githubusercontent.com/Majorwhiskey/Agent-Skills/main/skills/documentation/rfc-design-doc-reviewer.md) |
 | **Engineering Discipline** | [Coding Agent Working Rules](skills/engineering-discipline/coding-agent-working-rules.md) | Hard rules and operating principles for disciplined, verifiable, low-risk agent collaboration. | [Download](https://raw.githubusercontent.com/Majorwhiskey/Agent-Skills/main/skills/engineering-discipline/coding-agent-working-rules.md) |
+| **PCB & Hardware Design** | [KiCad PCB Routing](skills/pcb-design/kicad-routing/SKILL.md) | Professional PCB routing for KiCad 9/10: constraints, critical-net scripting, autorouting, pours/stitching, and the DRC fix loop. | [Bundle](skills/pcb-design/kicad-routing/) |
 
 ---
 
@@ -73,6 +74,19 @@ chmod +x download-all.sh
 ./download-all.sh
 ```
 Requires `curl` and `jq`. The script reads [`skills/index.json`](skills/index.json), the machine-readable catalog of every skill (id, category, file path, description), so it can also be used directly by other tooling.
+
+---
+
+## Bundle Skills
+
+Most entries in this catalog are a single portable `.md` file. A few — currently
+[`kicad-routing`](skills/pcb-design/kicad-routing/) — are **bundle skills**: a `SKILL.md`
+plus supporting scripts, reference docs, templates, and tests that the skill's
+instructions call out by relative path. These are marked `"type": "bundle"` in
+`skills/index.json` with a `files` array listing every file in the bundle, and
+`download-all.sh` fetches the whole folder, not just one file. Bundle skills are meant
+to be used from a cloned copy of the repo (or downloaded whole) rather than copy-pasted
+as a single system prompt.
 
 ---
 

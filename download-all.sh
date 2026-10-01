@@ -23,11 +23,13 @@ catalog="$(curl -fsSL "${CATALOG_URL}")"
 count="$(echo "${catalog}" | jq '.skills | length')"
 echo "Found ${count} skills. Downloading into ${DEST}/skills/ ..."
 
-echo "${catalog}" | jq -r '.skills[].path' | while IFS= read -r path; do
+# Single-file skills are downloaded by their `path`; bundle skills (type "bundle",
+# e.g. kicad-routing) ship a `files` array of every file in the skill folder.
+echo "${catalog}" | jq -r '.skills[] | (.files // [.path])[]' | while IFS= read -r path; do
   out="${DEST}/${path}"
   mkdir -p "$(dirname "${out}")"
   curl -fsSL "${RAW_BASE}${path}" -o "${out}"
   echo "  downloaded ${path}"
 done
 
-echo "Done. ${count} skill files saved under ${DEST}/skills/"
+echo "Done. ${count} skills saved under ${DEST}/skills/"

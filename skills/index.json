@@ -206,6 +206,39 @@
       "category": "Engineering Discipline",
       "path": "skills/engineering-discipline/coding-agent-working-rules.md",
       "description": "Hard rules and operating principles for disciplined, verifiable, low-risk agent collaboration."
+    },
+    {
+      "id": "kicad-routing",
+      "name": "KiCad PCB Routing",
+      "category": "PCB & Hardware Design",
+      "path": "skills/pcb-design/kicad-routing/SKILL.md",
+      "description": "Professional PCB routing for KiCad 9/10 boards: constraints, critical-net scripting, autorouting, pours/stitching, and the DRC fix loop.",
+      "type": "bundle",
+      "files": [
+        "skills/pcb-design/kicad-routing/SKILL.md",
+        "skills/pcb-design/kicad-routing/README.md",
+        "skills/pcb-design/kicad-routing/references/circuit-recipes.md",
+        "skills/pcb-design/kicad-routing/references/drc-playbook.md",
+        "skills/pcb-design/kicad-routing/references/routing-rules.md",
+        "skills/pcb-design/kicad-routing/references/tool-reference.md",
+        "skills/pcb-design/kicad-routing/scripts/analyze_board.py",
+        "skills/pcb-design/kicad-routing/scripts/apply_constraints.py",
+        "skills/pcb-design/kicad-routing/scripts/autoroute_freerouting.py",
+        "skills/pcb-design/kicad-routing/scripts/common.py",
+        "skills/pcb-design/kicad-routing/scripts/doctor.py",
+        "skills/pcb-design/kicad-routing/scripts/drc_report.py",
+        "skills/pcb-design/kicad-routing/scripts/pours.py",
+        "skills/pcb-design/kicad-routing/scripts/review_routing.py",
+        "skills/pcb-design/kicad-routing/scripts/route_critical.py",
+        "skills/pcb-design/kicad-routing/scripts/route_pipeline.py",
+        "skills/pcb-design/kicad-routing/scripts/ses_import.py",
+        "skills/pcb-design/kicad-routing/scripts/trace_width.py",
+        "skills/pcb-design/kicad-routing/templates/routing_plan.example.json",
+        "skills/pcb-design/kicad-routing/tests/make_test_board.py",
+        "skills/pcb-design/kicad-routing/tests/smoke_test.sh",
+        "skills/pcb-design/kicad-routing/tests/test_plan.json",
+        "skills/pcb-design/kicad-routing/tools/README.txt"
+      ]
     }
   ]
 }
