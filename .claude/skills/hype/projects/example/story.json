@@ -1,0 +1,111 @@
+{
+ "title": "Example: every shot kind, no downloads (replace with a real project)",
+ "size": [
+  1920,
+  1080
+ ],
+ "total": 14.0,
+ "hits": [
+  7.0
+ ],
+ "whoosh": [
+  6.6
+ ],
+ "shots": [
+  {
+   "kind": "type",
+   "dur": 2.0,
+   "lines": [
+    "Every idea",
+    "starts quiet."
+   ],
+   "sub": "the typewriter"
+  },
+  {
+   "kind": "shot",
+   "dur": 1.5,
+   "src": "assets/p01.jpg",
+   "port": true,
+   "words": [
+    [
+     "small words",
+     0.3,
+     0.4,
+     0.1
+    ]
+   ]
+  },
+  {
+   "kind": "split",
+   "dur": 1.5,
+   "a": "assets/p02.jpg",
+   "b": "assets/p03.jpg",
+   "words": [
+    [
+     "left",
+     0.25,
+     0.5,
+     0.1
+    ],
+    [
+     "right",
+     0.75,
+     0.5,
+     0.4
+    ]
+   ]
+  },
+  {
+   "kind": "caption",
+   "dur": 1.0,
+   "src": "assets/p04.jpg",
+   "year": "1932",
+   "text": "an archive caption"
+  },
+  {
+   "kind": "black",
+   "dur": 1.0,
+   "words": [
+    [
+     "then",
+     0.5,
+     0.5,
+     0.1
+    ]
+   ]
+  },
+  {
+   "kind": "montage",
+   "step": 0.35,
+   "srcs": [
+    "assets/p01.jpg",
+    "assets/p02.jpg",
+    {
+     "src": "assets/p03.jpg",
+     "neg": true
+    },
+    {
+     "src": "assets/p04.jpg",
+     "grade": "natural"
+    }
+   ]
+  },
+  {
+   "kind": "giant",
+   "dur": 1.2,
+   "src": "assets/p02.jpg",
+   "word": "FAST"
+  },
+  {
+   "kind": "reveal",
+   "dur": 2.0,
+   "word": "NAME",
+   "src": "assets/p03.jpg"
+  },
+  {
+   "kind": "end",
+   "dur": 2.4,
+   "tagline": "your tagline here"
+  }
+ ]
+}

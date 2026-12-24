@@ -48,6 +48,7 @@ Below is the directory of available skills. Click on any skill to view and downl
 | | [RFC / Design Doc Reviewer](skills/documentation/rfc-design-doc-reviewer.md) | Stress-tests proposals for unstated assumptions, missing alternatives, and failure modes. | [Download](https://raw.githubusercontent.com/Majorwhiskey/Agent-Skills/main/skills/documentation/rfc-design-doc-reviewer.md) |
 | **Engineering Discipline** | [Coding Agent Working Rules](skills/engineering-discipline/coding-agent-working-rules.md) | Hard rules and operating principles for disciplined, verifiable, low-risk agent collaboration. | [Download](https://raw.githubusercontent.com/Majorwhiskey/Agent-Skills/main/skills/engineering-discipline/coding-agent-working-rules.md) |
 | **PCB & Hardware Design** | [KiCad PCB Routing](skills/pcb-design/kicad-routing/SKILL.md) | Professional PCB routing for KiCad 9/10: constraints, critical-net scripting, autorouting, pours/stitching, and the DRC fix loop. | [Bundle](skills/pcb-design/kicad-routing/) |
+| **Media Production** | [Hype Edit Kit](skills/media-production/hype-edit-kit/SKILL.md) | `/hype <idea>`: research, free-licence media, music and voice by a five-agent crew, edited to the beat and rendered to MP4. | [Bundle](skills/media-production/hype-edit-kit/) |
 
 ---
 
@@ -99,7 +100,8 @@ after pulling updates to this repo to refresh your installed copies.
 ## Bundle Skills
 
 Most entries in this catalog are a single portable `.md` file. A few — currently
-[`kicad-routing`](skills/pcb-design/kicad-routing/) — are **bundle skills**: a `SKILL.md`
+[`kicad-routing`](skills/pcb-design/kicad-routing/) and
+[`hype`](skills/media-production/hype-edit-kit/) — are **bundle skills**: a `SKILL.md`
 plus supporting scripts, reference docs, templates, and tests that the skill's
 instructions call out by relative path. These are marked `"type": "bundle"` in
 `skills/index.json` with a `files` array listing every file in the bundle, and

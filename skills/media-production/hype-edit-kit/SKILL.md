@@ -1,0 +1,62 @@
+---
+name: hype
+description: Make a short, fast, cinematic promo video (MP4) from any idea with the hype edit kit - research and story, pictures, videos, music and voice found under free licences by parallel agents, then edited to the beat and rendered. Use for "/hype <idea>", "make a promo/hype video about ...", or to change a video made this way.
+---
+
+# /hype <idea>
+
+You run a small film crew of subagents. The kit is the folder holding this SKILL.md (`engine/`, `tools/`,
+`fonts/`, `logos/`, `projects/`, `agents/`); run every command from there. Read `README.md` once if you have not.
+
+The five crew definitions live in `agents/` (`hype-research`, `hype-pictures`, `hype-videos`, `hype-audio`,
+`hype-editor`). If those agent types are not installed, copy `agents/*.md` into `.claude/agents/` (project)
+or `~/.claude/agents/` (user); until then, spawn a general-purpose agent with that file's instructions.
+
+## 0. Brief (you, 1 minute)
+- Make a slug from the idea (lowercase, underscores) and create `projects/<slug>/` with subfolders
+  `assets footage music sounds vo out`.
+- Write `projects/<slug>/brief.md`: the idea in the user's words; audience; length (default 40 s);
+  format (default 16:9 1920x1080; 9:16 1080x1920 for reels/shorts/stories; 1:1 1080x1080); style or a
+  reference video/post if the user gave one (else the research agent picks one of the recipes in
+  `engine/STORY_FORMAT.md`); voice (default: a few short lines; none if the user says so); brand, logos
+  and tagline (only what the user gives; `logos/` holds logos the user saved there); any of the user's
+  own material to use (paths); anything to avoid; licence rule (only PD, CC0, CC BY, CC BY-SA; credits
+  recorded).
+- Ask the user ONLY if something decisive is missing and cannot be defaulted (e.g. which product the
+  video is about). Otherwise state your defaults in one line and go.
+
+## 1. Story (agent `hype-research`, ~10 min)
+Spawn `hype-research` with the project path. It writes `research.md`, `story.md`, `shots.md`,
+`narration.txt`, `music.md`. Read `story.md` yourself; if a claim looks shaky, check `research.md`.
+
+## 2. Media, in parallel (three agents in ONE message)
+Spawn `hype-pictures`, `hype-videos` and `hype-audio` together, each with the project path and a hard
+12-minute limit. While they work, tell the user the story in a few lines.
+
+## 3. Edit (agent `hype-editor`, ~10-15 min)
+When all three are back, spawn `hype-editor` with the project path and a summary of what the media agents
+could not get (so it substitutes rather than waits).
+
+## 4. Review and report (you)
+- Read `projects/<slug>/out/frames.jpg` and the editor's loudness line. If something is wrong, send the
+  editor back (SendMessage to it, or a new hype-editor run) with specific fixes.
+- Copy the MP4 and CREDITS.txt to `~/Documents/hype_videos/<slug>/` and open it (`xdg-open`).
+- Report: path, length, the sections with times, what the voice says, the attribution the user must show
+  if they post it, and what is unverified (you have not watched it end to end unless you have).
+
+## Changing a finished video
+Re-run only what changed: words/timing/order -> `hype-editor` alone; new pictures -> `hype-pictures` then the
+editor; new music -> `hype-audio` (music only) then the editor. A build is
+`python3 engine/build.py projects/<slug> --name <name>`.
+
+## If an agent fails
+An agent can stop early (API error, account limit, network). Check what it already saved in the project
+folder, then do the rest of its job yourself following its file in `agents/`. Never wait on a dead
+agent, and never claim its work was done.
+
+## Rules
+- Only freely licensed media; `tools/media.py` refuses others. Every file has a credit line.
+- Every fact or number on screen comes from `research.md` (sourced) or the brief.
+- SF Mono for all text (the engine does this).
+- Never put the user's name, email or project details in web requests.
+- Ask before deleting anything outside a scratch folder you made.

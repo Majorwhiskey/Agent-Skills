@@ -2,6 +2,11 @@
 
 All notable changes to this catalog are documented here. Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
+## 2026-12-24
+
+### Added
+- **Media Production**: Hype Edit Kit (`/hype`) — a bundle skill (`skills/media-production/hype-edit-kit/`) that turns any idea into a short cinematic promo MP4: a five-agent crew (definitions in `agents/`) researches the story, fetches freely licensed pictures, clips, music and voice, and edits it to the beat with the bundled render engine. Ships the engine, tools, fonts and a no-download `projects/example/`; downloaded footage and renders are not included.
+
 ## 2026-10-01
 
 ### Added
