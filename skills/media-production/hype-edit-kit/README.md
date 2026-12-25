@@ -43,7 +43,7 @@ python3 engine/build.py projects/<slug> --name <name>     # render (parallel) + 
 
 Tools: `tools/media.py` (search/fetch Commons, NASA, direct URLs; refuses non-free licences; writes credits),
 `tools/clip.py` (cut clips to size, contact sheets), `beats.py` (music structure and beat period),
-`narrate.py` (voice, Sarvam TTS; key in `~/.config/sarvam/key`, never printed), `fx.py` (drawing helpers).
+`narrate.py` (voice: Sarvam TTS when a key is in `~/.config/sarvam/key`, never printed; else Kokoro offline, set up once with `tools/setup_kokoro.sh`), `fx.py` (drawing helpers).
 `fonts/` holds SF Mono (all text) and 14 faces for the name reveal; `logos/` is for logos you want on end cards.
 
 Needs: python3 with numpy and Pillow, ffmpeg; Claude Code for `/hype`. A 40 s 1080p video renders in about

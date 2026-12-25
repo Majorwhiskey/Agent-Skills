@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+# hype kit: per-video projects hold large downloaded media and renders; keep only the example and the history log
+.claude/skills/hype/projects/*
+!.claude/skills/hype/projects/example/
+!.claude/skills/hype/projects/HISTORY.md
+skills/media-production/hype-edit-kit/projects/*
+!skills/media-production/hype-edit-kit/projects/example/
+!skills/media-production/hype-edit-kit/projects/HISTORY.md
+# user-supplied brand logos stay local
+.claude/skills/hype/logos/*
+!.claude/skills/hype/logos/.gitkeep
+skills/media-production/hype-edit-kit/logos/*
+!skills/media-production/hype-edit-kit/logos/.gitkeep

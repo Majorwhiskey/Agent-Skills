@@ -282,11 +282,19 @@
         "skills/media-production/hype-edit-kit/fonts/flicker/URWGothic-Demi.otf",
         "skills/media-production/hype-edit-kit/fonts/flicker/Z003-MediumItalic.otf",
         "skills/media-production/hype-edit-kit/fonts/flicker/texgyrechorus-mediumitalic.otf",
+        "skills/media-production/hype-edit-kit/fonts/montserrat/Montserrat-Black.ttf",
+        "skills/media-production/hype-edit-kit/fonts/montserrat/Montserrat-Bold.ttf",
+        "skills/media-production/hype-edit-kit/fonts/montserrat/Montserrat-ExtraBold.ttf",
+        "skills/media-production/hype-edit-kit/fonts/montserrat/Montserrat-Light.ttf",
+        "skills/media-production/hype-edit-kit/fonts/montserrat/Montserrat-Medium.ttf",
+        "skills/media-production/hype-edit-kit/fonts/montserrat/Montserrat-Regular.ttf",
+        "skills/media-production/hype-edit-kit/fonts/montserrat/OFL.txt",
         "skills/media-production/hype-edit-kit/fx.py",
         "skills/media-production/hype-edit-kit/logos/.gitkeep",
         "skills/media-production/hype-edit-kit/make.sh",
         "skills/media-production/hype-edit-kit/narrate.py",
         "skills/media-production/hype-edit-kit/out/.gitkeep",
+        "skills/media-production/hype-edit-kit/projects/HISTORY.md",
         "skills/media-production/hype-edit-kit/projects/example/assets/CREDITS.txt",
         "skills/media-production/hype-edit-kit/projects/example/assets/p01.jpg",
         "skills/media-production/hype-edit-kit/projects/example/assets/p02.jpg",
@@ -303,7 +311,9 @@
         "skills/media-production/hype-edit-kit/storyboard_d.py",
         "skills/media-production/hype-edit-kit/style_reference_sheet.png",
         "skills/media-production/hype-edit-kit/tools/clip.py",
-        "skills/media-production/hype-edit-kit/tools/media.py"
+        "skills/media-production/hype-edit-kit/tools/kokoro_tts.py",
+        "skills/media-production/hype-edit-kit/tools/media.py",
+        "skills/media-production/hype-edit-kit/tools/setup_kokoro.sh"
       ]
     }
   ]

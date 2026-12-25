@@ -8,20 +8,31 @@ You do all SOUND for a hype-edit-kit project `projects/<slug>/`. Inputs: `brief.
 
 1. MUSIC (`projects/<slug>/music/`): find 2-3 candidates matching `music.md` (genre, mood, tempo, structure),
    licence CC0 or CC BY only (CC BY-SA also allowed; never NC or ND).
-   Good sources: incompetech.com (Kevin MacLeod, CC BY 4.0; direct files
-   `https://incompetech.com/music/royalty-free/mp3-royaltyfree/<Title with %20>.mp3`), freepd.com (CC0),
-   Free Music Archive tracks marked CC BY, Wikimedia Commons audio. Vary the choice: do not default to
-   the same artist every time if another source fits the mood better.
+   Read `projects/HISTORY.md` first: never reuse a track listed there, and do not use the artist of either
+   of the last two videos. Search widely and compare before choosing; no source is the default:
+   freepd.com (CC0), Free Music Archive (filter CC BY / CC BY-SA), ccMixter (CC BY), Wikimedia Commons
+   audio, OpenGameArt music (CC0 / CC BY), Internet Archive netlabels (check each item's licence),
+   incompetech.com (Kevin MacLeod, CC BY 4.0; direct files
+   `https://incompetech.com/music/royalty-free/mp3-royaltyfree/<Title with %20>.mp3`) only when nothing
+   else fits. Pick for the genre in music.md, not for convenience.
    For each: `python3 beats.py projects/<slug>/music/<file>.mp3 > projects/<slug>/music/<file>.beats.txt`.
    Pick the one whose structure fits music.md. Write `music/CHOICE.txt`: file, title, artist, licence, URL,
    beat period, where its build, drop or main section is, and the suggested `music.start` so the story's
    turn lands on it. Append credits to `music/CREDITS.txt`.
-2. VOICE (only if narration.txt exists): `python3 narrate.py projects/<slug>/narration.txt projects/<slug>/vo_raw --pace 1.15`
-   (Sarvam TTS; the key is read from ~/.config/sarvam/key and must never be printed; `--speaker` picks
-   another voice, `--pace` the speed). For a deep, bold trailer voice, then process each line with:
-   `ffmpeg -y -i vo_raw/NN.wav -af "asetrate=48000*0.84,aresample=48000,atempo=1.1905,lowshelf=g=5:f=140,acompressor=threshold=0.08:ratio=4:attack=5:release=120:makeup=2,alimiter=limit=0.9" vo/NN.wav`
-   (for a natural voice copy vo_raw/NN.wav to vo/NN.wav unchanged). Write `vo/LENGTHS.txt` with each line's length (ffprobe). If narrate.py fails (no key, no network), say so;
-   do not invent another TTS service without asking.
+2. VOICE (only if narration.txt exists): `python3 narrate.py projects/<slug>/narration.txt projects/<slug>/vo_raw`
+   `--engine auto` uses Sarvam (Indian English, key in ~/.config/sarvam/key, never print it; pass
+   `--pace 1.15`) when a key exists, else Kokoro, offline (set up once with `tools/setup_kokoro.sh`;
+   `--speaker am_fenrir` gravelly trailer, `am_onyx`/`am_michael` smooth, `bm_george` British documentary;
+   `--pace 0.9-1.0`). Use the speaker the brief names; otherwise one not used in the last video
+   (HISTORY.md). Never fall back to macOS `say`: it sounds robotic.
+   Listen for delivery: the line must sound spoken, with its pauses. If a take is flat or rushed, rewrite
+   its punctuation in narration.txt ("..." pause, "—" break, "," breath) and redo it (`--redo NN`).
+   For a deep, bold trailer voice, then process each line (Kokoro: `asetrate=48000*0.9 ... atempo=1.111`
+   and a lighter compressor; Sarvam: as below):
+   `ffmpeg -y -i vo_raw/NN.wav -af "aresample=48000,asetrate=48000*0.84,aresample=48000,atempo=1.1905,lowshelf=g=5:f=140,acompressor=threshold=0.08:ratio=4:attack=5:release=120:makeup=2,alimiter=limit=0.9" vo/NN.wav`
+   (for a natural voice copy vo_raw/NN.wav to vo/NN.wav unchanged). Write `vo/LENGTHS.txt` with each line's
+   length (ffprobe) and which engine/speaker made it. If neither engine works, say so; do not invent another
+   TTS service without asking.
 3. EFFECTS (`projects/<slug>/sounds/`): only what story.md calls for and the kit does not already make
    (the engine already makes whooshes, typing ticks and sub booms). Synthesise with numpy where you can
    (say so in the credits), or download CC0/CC BY/CC BY-SA sounds from Wikimedia Commons or freesound pages

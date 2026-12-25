@@ -4,9 +4,11 @@
 # This file is the property of SSS Defence Technologies Private Limited.
 # Possession or use of it, in whole or in part, is strictly forbidden without a
 # written licence from SSS Defence Technologies Private Limited.
-"""Speak narration lines with Sarvam TTS (default speaker girish_en_documentary, a deep documentary voice; --speaker for another).
+"""Speak narration lines with Sarvam TTS (Indian English; default speaker girish_en_documentary, a deep
+documentary voice) or Kokoro (offline, natural; default am_fenrir, a gravelly trailer voice).
 
-usage: python3 narrate.py story_b/narration.txt story_b/vo
+usage: python3 narrate.py story_b/narration.txt story_b/vo [--engine auto|sarvam|kokoro] [--speaker ...]
+  --engine auto (default) uses Sarvam when ~/.config/sarvam/key exists, else Kokoro (tools/setup_kokoro.sh).
   narration.txt: one line per take, "NN | text". Writes vo/NN.wav (48 kHz) and prints each
   take's spoken length so the storyboard can place it. Existing takes are kept unless --redo NN.
 The API key is read from ~/.config/sarvam/key and never printed."""
@@ -39,12 +41,25 @@ def spoken_len(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("script"); ap.add_argument("out")
-    ap.add_argument("--speaker", default="girish_en_documentary")
+    ap.add_argument("--engine", default="auto", choices=["auto", "sarvam", "kokoro"])
+    ap.add_argument("--speaker")
     ap.add_argument("--model", default="bulbul:v4-flash")
     ap.add_argument("--pace", type=float, default=1.0)
     ap.add_argument("--redo", nargs="*", default=[])
     a = ap.parse_args()
-    key = open(os.path.expanduser("~/.config/sarvam/key")).read().strip()
+    keyfile = os.path.expanduser("~/.config/sarvam/key")
+    if a.engine == "kokoro" or (a.engine == "auto" and not os.path.exists(keyfile)):
+        py = os.path.expanduser("~/.cache/hype/kokoro/.venv/bin/python")
+        if not os.path.exists(py):
+            sys.exit("Kokoro is not set up: run tools/setup_kokoro.sh (or put a Sarvam key in ~/.config/sarvam/key)")
+        tool = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "kokoro_tts.py")
+        subprocess.run([py, "-I", tool, a.script, a.out, "--speaker", a.speaker or "am_fenrir",
+                        "--pace", str(a.pace), "--redo", *a.redo], check=True, stdout=subprocess.DEVNULL)
+        a.redo = []
+        key = None
+    else:
+        key = open(keyfile).read().strip()
+        a.speaker = a.speaker or "girish_en_documentary"
     os.makedirs(a.out, exist_ok=True)
     for line in open(a.script):
         if "|" not in line or line.lstrip().startswith("#"):

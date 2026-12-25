@@ -14,15 +14,23 @@ W, H = (int(v) for v in os.environ.get("HYPE_SIZE", "1920x1080").split("x"))
 FPS = 30
 FD = os.path.dirname(os.path.abspath(__file__)) + "/fonts/"
 SF = {"Light": "Light", "Regular": "Regular", "Medium": "Medium", "Bold": "Bold", "Black": "Heavy"}
+MONT = {"Light": "Light", "Regular": "Regular", "Medium": "Medium", "Bold": "Bold", "Black": "Black"}
+FAMILY = "sfmono"   # set from story.json "font": "sfmono" (default) or "montserrat" (clean sans, OFL)
 _fc = {}
 
 
+def font_path(weight="Regular"):
+    if FAMILY == "montserrat":
+        return f"{FD}montserrat/Montserrat-{MONT[weight]}.ttf"
+    return f"{FD}SFMono-{SF[weight]}.otf"
+
+
 def font(size, weight="Regular"):
-    """SF Mono (company font) from fonts/; falls back to Noto Sans Mono if it is missing."""
-    k = (size, weight)
+    """SF Mono (company font) or Montserrat from fonts/; falls back to Noto Sans Mono if it is missing."""
+    k = (FAMILY, size, weight)
     if k not in _fc:
         try:
-            _fc[k] = ImageFont.truetype(f"{FD}SFMono-{SF[weight]}.otf", size)
+            _fc[k] = ImageFont.truetype(font_path(weight), size)
         except OSError:
             _fc[k] = ImageFont.truetype(f"/usr/share/fonts/truetype/noto/NotoSansMono-{weight}.ttf", size)
     return _fc[k]

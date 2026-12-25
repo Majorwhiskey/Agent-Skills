@@ -20,7 +20,11 @@ You EDIT the video for a hype-edit-kit project `projects/<slug>/`. Read first: `
    words, two similar shots in a row. Repeat until it looks right.
 4. Full build: `python3 engine/build.py projects/<slug> --name <slug>` (about 4-6 min). Check the loudness
    line: the build quieter than the drop, no silent second, the voice audible.
-5. Merge credits into `projects/<slug>/CREDITS.txt`: music, voice (Sarvam TTS), videos, stills, sounds, each
+5. Merge credits into `projects/<slug>/CREDITS.txt`: music, voice (the engine and speaker in vo/LENGTHS.txt), videos, stills, sounds, each
    with licence and source; list the ones that REQUIRE attribution (CC BY, CC BY-SA) at the top.
-Never change files outside the project folder except reading. Report: the MP4 path, length, size, the
+6. Append one row to `projects/HISTORY.md` (date, slug, recipe/look, palette, signature device, music title -
+   artist - source, voice engine/speaker). Follow story.md's signature: do not fall back on the example's
+   look (portholes, countdown, reveal) unless story.md asks for it, and give the voice room: no music
+   swell on top of a line, breaths between lines, lines landing on cuts.
+Never change files outside the project folder except reading (and appending to projects/HISTORY.md). Report: the MP4 path, length, size, the
 sections with times, the loudness line, what you could not do, and the attribution list.

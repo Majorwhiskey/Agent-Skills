@@ -25,6 +25,12 @@ or `~/.claude/agents/` (user); until then, spawn a general-purpose agent with th
 - Ask the user ONLY if something decisive is missing and cannot be defaulted (e.g. which product the
   video is about). Otherwise state your defaults in one line and go.
 
+## Every video is unique
+`projects/HISTORY.md` logs each finished video's look, music and voice. Research picks a look unlike the
+last ones, audio never reuses a track, the editor appends the new row. If a user says videos feel the same,
+read HISTORY.md and tell the crew exactly what to change. Voice: Sarvam when a key exists, else Kokoro
+(offline; `tools/setup_kokoro.sh` once). Never macOS `say`.
+
 ## 1. Story (agent `hype-research`, ~10 min)
 Spawn `hype-research` with the project path. It writes `research.md`, `story.md`, `shots.md`,
 `narration.txt`, `music.md`. Read `story.md` yourself; if a claim looks shaky, check `research.md`.
@@ -40,7 +46,7 @@ could not get (so it substitutes rather than waits).
 ## 4. Review and report (you)
 - Read `projects/<slug>/out/frames.jpg` and the editor's loudness line. If something is wrong, send the
   editor back (SendMessage to it, or a new hype-editor run) with specific fixes.
-- Copy the MP4 and CREDITS.txt to `~/Documents/hype_videos/<slug>/` and open it (`xdg-open`).
+- Copy the MP4 and CREDITS.txt to `~/Documents/hype_videos/<slug>/` and open it (`open` on macOS, `xdg-open` on Linux).
 - Report: path, length, the sections with times, what the voice says, the attribution the user must show
   if they post it, and what is unverified (you have not watched it end to end unless you have).
 
@@ -57,6 +63,6 @@ agent, and never claim its work was done.
 ## Rules
 - Only freely licensed media; `tools/media.py` refuses others. Every file has a credit line.
 - Every fact or number on screen comes from `research.md` (sourced) or the brief.
-- SF Mono for all text (the engine does this).
+- SF Mono for all text by default (the engine does this); `"font": "montserrat"` in story.json for a clean bold sans when the brief or reference calls for it.
 - Never put the user's name, email or project details in web requests.
 - Ask before deleting anything outside a scratch folder you made.

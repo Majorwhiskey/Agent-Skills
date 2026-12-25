@@ -2,6 +2,14 @@
 
 All notable changes to this catalog are documented here. Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
+## 2026-12-25
+
+### Changed
+- **Hype Edit Kit**: every video is now its own film. `projects/HISTORY.md` logs each video's look, music and voice; the research agent must pick a look unlike the last two, the audio agent never reuses a track (no default artist/source), the editor appends the new row. Five new style recipes (tactical HUD, white-hot strobe, forged steel, cinematic trailer, saffron fire) and uniqueness rules in `engine/STORY_FORMAT.md`, drawn from analysing reference hype edits (monochrome + one accent, clean bold sans titles, 2-3 cuts/s, logo on black).
+- **Hype Edit Kit**: human-sounding voice. `narrate.py --engine auto|sarvam|kokoro` falls back to Kokoro-82M (offline, Apache 2.0; `tools/setup_kokoro.sh`) when no Sarvam key exists; `tools/kokoro_tts.py` speaks phrases separately and joins them with real pauses at "..." and "—". Narration is now written to be spoken (varied rhythm, pauses). macOS `say` is banned.
+- **Hype Edit Kit**: `"font": "montserrat"` in story.json switches all text to Montserrat (SIL OFL, bundled in `fonts/montserrat/`).
+- `.gitignore`: per-video hype projects (large media, renders) and user logos stay local.
+
 ## 2026-12-24
 
 ### Added

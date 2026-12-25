@@ -2,7 +2,7 @@
 
 The editor writes `projects/<slug>/story.json`; `python3 engine/build.py projects/<slug>` renders it.
 A path is looked up in the project folder first, then in the kit (so `logos/…`, `fonts/…`, `footage/…` of
-the kit work from any project). 30 fps, SF Mono everywhere. Worked example with every kind of shot and no
+the kit work from any project). 30 fps, SF Mono everywhere unless story.json sets `"font": "montserrat"`. Worked example with every kind of shot and no
 downloads: `projects/example/story.json` (`python3 engine/build.py projects/example --name example`).
 
 ```json
@@ -14,6 +14,7 @@ downloads: `projects/example/story.json` (`python3 engine/build.py projects/exam
  "tint":  [[4,18,24],[190,236,232]],               // optional: the build's duotone (dark, light); default teal
  "vivid": [[[40,0,0],[255,90,60]], ...],           // optional: colours the montage cycles through
  "grain": 9,                                       // optional: film grain amount
+ "font": "sfmono",                                 // optional: "montserrat" = clean bold sans for all words, titles, giant (OFL)
  "audio":     [{"t": 10.2, "file": "sounds/chirp.wav", "gain": 0.9}],   // effects / ambience at a time
  "narration": [{"t": 0.25, "file": "vo/01.wav", "gain": 1.15}],        // voice; the music ducks under it
  "hits":   [20.2],                                 // sub booms (put one on the music's drop)
@@ -59,12 +60,25 @@ cover 0 → total with no gap. Optional on any picture shot:
 
 | recipe | feel | how |
 |---|---|---|
-| **tense build → colour drop** | thriller, tech reveal, defence | teal `tint`, portholes, negatives, 1-2 small `words` per shot; on the drop a `montage` at half a beat with `vivid` colours; `reveal` the name |
+| **tense build → colour drop** | thriller, tech reveal | teal `tint`, portholes, negatives, 1-2 small `words` per shot; on the drop a `montage` at half a beat with `vivid` colours; `reveal` the name |
 | **archive typewriter** | history, "how we got here" | `type` openers on black, `caption` shots ("1932 first radar") in amber/sepia `tint` [[30,14,0],[255,200,140]], `giant` words, one `hits` per act |
 | **clean minimal** | product, corporate, explainer | `black` + `words` and `grade: natural` pictures, slow 1.5-2.5 s shots, `vignette: false`, `grain` 3, few colours |
 | **warm documentary** | people, field work, community | natural colour footage, longer shots, a soft warm `tint` [[20,10,5],[250,225,190]] on stills, voice lines carry it, montage only at the end |
 | **neon / night** | gaming, events, nightlife | `vivid` set to magenta/cyan pairs, `neg` frames, `ch` 6-8 colour fringe, step = one beat |
 | **space / science** | research, astronomy, deep tech | dark teal build, `grade: natural` for space footage (its colour is the point), chirps/hiss in `audio` |
+| **tactical HUD** | defence, security, aerospace | phosphor-green `tint` [[0,14,4],[150,255,170]], `ch` 5-6 on every cut, `giant` numbers with `fill` [150,255,170], `split` for comparisons, coordinates/callsigns as `words` in the corners, montage step = one beat, `vivid` greens and one red alarm colour, no portholes |
+| **white-hot strobe** | launches, sport, anything loud | `black`/white alternation: `giant` black-on-white words (`fill` [0,0,0] over a bright `grade`), `neg` flashes on every second beat, montage step = half a beat from the first second, `grain` 4, `vignette: false`; colour only on the payoff |
+| **forged steel** | manufacturing, engineering, heritage | cold steel duotone [[6,8,12],[200,214,230]] for the build, molten orange `vivid` [[40,6,0],[255,140,40]] at the turn, `giant` one-word verbs (FORGED, BORED, PROVEN) full-bleed, slow `zoom` 1.3-1.6 push-ins, sparks as flash cuts |
+| **cinematic trailer** | big reveals, brand films | `type` title cards on black between acts ("IN 1958…"), `grade: natural` pictures with heavy `vignette`, longer 1.2-2 s shots until the last 8 s, then a beat-cut crescendo; voice carries the story with real pauses |
+| **saffron fire** | national pride, made in India, festivals | warm black-to-saffron duotone [[20,4,0],[255,170,60]], white `giant` words, the montage cycling saffron/white/green only once at the climax, flag-like horizontal `split` bands, `hits` on every act change |
+
+## Every video must be its own (read `projects/HISTORY.md` first)
+- Do not reuse the recipe of the last two videos, and change at least three of: recipe, palette, opener
+  (type / giant word / cold open on a picture / black with a voice line), signature device (porthole,
+  split screen, countdown, giant numbers, negative strobe, reveal), montage step, pacing curve.
+- The name `reveal` and the 3-2-1 countdown are devices, not defaults: use each at most every other video.
+- Write the look in story.md as a one-line "signature" (palette + opener + device + pace) and make sure it
+  differs from every row in HISTORY.md.
 
 The user's reference (a video, a post, a brand) beats any recipe: describe it in story.md and copy its pace,
 colours and text placement.

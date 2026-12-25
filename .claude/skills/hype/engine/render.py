@@ -124,6 +124,7 @@ def end_card(s, u):
 
 
 def render(sp, ti):
+    fx.FAMILY = sp.get("font", "sfmono")
     tt = min(ti / FPS, sp["total"] - 1e-6)
     i = next(n for n, s in enumerate(sp["shots"]) if s["t0"] <= tt < s["t1"])
     s = sp["shots"][i]; k = s["kind"]
@@ -136,7 +137,7 @@ def render(sp, ti):
             out = fx.caption(out, s.get("year", ""), s.get("text", ""))
         if k == "giant":
             out = fx.giant(out, s["word"], tuple(s.get("fill", [250, 250, 250])),
-                           size=fit(s["word"], s.get("size", 360), fx.FD + "SFMono-Heavy.otf"))
+                           size=fit(s["word"], s.get("size", 360), fx.font_path("Black")))
         out = fx.chroma(out, s.get("ch", 3 if u < 0.12 else 0))
     elif k == "split":
         l = grade(fx.cover(still(s["a"]), 1.1 + .05 * u), s, sp)
