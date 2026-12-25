@@ -21,6 +21,7 @@ UA = {"User-Agent": "Mozilla/5.0"}
 
 
 def get(url, timeout=60):
+    url = urllib.parse.quote(url, safe=":/?&=%#+,;@!~*'()")
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
         return r.read()
 
