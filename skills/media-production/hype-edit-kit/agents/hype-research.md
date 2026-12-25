@@ -29,7 +29,10 @@ rules), `projects/HISTORY.md` (what earlier videos used) and `projects/example/s
 - A surprising angle lifts a promo: an analogy, a lineage, a contrast, a number that lands. Find one in research.
 
 ## Write these files in the project folder
-1. `research.md`: every fact the video states, each with its source URL. Numbers only if sourced or given in
+1. `research.md`: every fact the video states, each with its source URL. Add a section **"Official images"**:
+   every product, item, object, place or person the story names, with where its ORIGINAL images live (the
+   official website pages, the official X handle and post URLs that show it, YouTube channel, press kit).
+   The picture agent pulls these first; the story should show the real thing whenever it names it. Numbers only if sourced or given in
    the brief. Note anything that must NOT be claimed.
 2. `story.md`: the script as a table: `# | section | seconds (approx) | words on screen | voice line | picture
    wanted (shot id)`. Sections: build, turn, drop/montage, reveal, facts, end.
@@ -41,7 +44,8 @@ rules), `projects/HISTORY.md` (what earlier videos used) and `projects/example/s
    public archives, Unsplash-style CC0 sources). Ask for what fits the chosen style (people, places, objects,
    textures, abstract shapes). Mark which shots are the user's own material from the brief, if any.
 4. `narration.txt`: `NN | line` per voice line (only if the brief wants a voice).
-5. `music.md`: mood, tempo range, genre (be specific and different from the last videos in HISTORY.md:
+5. `music.md`: always a banger: a hard drop by ~15 s into the cut and high energy after it (see SKILL.md);
+   mood, tempo range, genre (be specific and different from the last videos in HISTORY.md:
    e.g. hybrid orchestral trailer, dark phonk, drum and bass, industrial techno, epic percussion, Indian
    percussion fusion), and the structure needed (e.g. a quiet build of N s, then a hard
    drop; or steady and warm with no drop for a documentary style).

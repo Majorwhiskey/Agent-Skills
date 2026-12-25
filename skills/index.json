@@ -313,6 +313,8 @@
         "skills/media-production/hype-edit-kit/tools/clip.py",
         "skills/media-production/hype-edit-kit/tools/kokoro_tts.py",
         "skills/media-production/hype-edit-kit/tools/media.py",
+        "skills/media-production/hype-edit-kit/tools/official.py",
+        "skills/media-production/hype-edit-kit/tools/product_card.py",
         "skills/media-production/hype-edit-kit/tools/setup_kokoro.sh"
       ]
     }

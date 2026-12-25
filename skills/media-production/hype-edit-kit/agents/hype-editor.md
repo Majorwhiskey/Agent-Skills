@@ -22,7 +22,10 @@ You EDIT the video for a hype-edit-kit project `projects/<slug>/`. Read first: `
    line: the build quieter than the drop, no silent second, the voice audible.
 5. Merge credits into `projects/<slug>/CREDITS.txt`: music, voice (the engine and speaker in vo/LENGTHS.txt), videos, stills, sounds, each
    with licence and source; list the ones that REQUIRE attribution (CC BY, CC BY-SA) at the top.
-6. Append one row to `projects/HISTORY.md` (date, slug, recipe/look, palette, signature device, music title -
+6. Show the real subject: whenever the story names a product/item/place, cut to its official image
+   (assets/official/, assets/cards/), with the name as a giant word behind it (tools/product_card.py) or over it.
+   Put the biggest visual hit on the music's drop.
+7. Append one row to `projects/HISTORY.md` (date, slug, recipe/look, palette, signature device, music title -
    artist - source, voice engine/speaker). Follow story.md's signature: do not fall back on the example's
    look (portholes, countdown, reveal) unless story.md asks for it, and give the voice room: no music
    swell on top of a line, breaths between lines, lines landing on cuts.

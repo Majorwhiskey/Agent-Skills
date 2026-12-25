@@ -42,6 +42,8 @@ python3 engine/build.py projects/<slug> --name <name>     # render (parallel) + 
 `projects/example/` uses every kind of shot and needs no downloads: build it to see the engine work.
 
 Tools: `tools/media.py` (search/fetch Commons, NASA, direct URLs; refuses non-free licences; writes credits),
+`tools/official.py` (original images/videos of the subject from its website and X posts, credited to the owner),
+`tools/product_card.py` (studio cut-outs -> rim-lit hero cards with the giant name behind the object),
 `tools/clip.py` (cut clips to size, contact sheets), `beats.py` (music structure and beat period),
 `narrate.py` (voice: Sarvam TTS when a key is in `~/.config/sarvam/key`, never printed; else Kokoro offline, set up once with `tools/setup_kokoro.sh`), `fx.py` (drawing helpers).
 `fonts/` holds SF Mono (all text) and 14 faces for the name reveal; `logos/` is for logos you want on end cards.

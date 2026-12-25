@@ -20,7 +20,9 @@ or `~/.claude/agents/` (user); until then, spawn a general-purpose agent with th
   reference video/post if the user gave one (else the research agent picks one of the recipes in
   `engine/STORY_FORMAT.md`); voice (default: a few short lines; none if the user says so); brand, logos
   and tagline (only what the user gives; `logos/` holds logos the user saved there); any of the user's
-  own material to use (paths); anything to avoid; licence rule (only PD, CC0, CC BY, CC BY-SA; credits
+  own material to use (paths); the subject's official channels (website, X, LinkedIn) and whether the user
+  owns/represents it; anything to avoid; licence rule (only PD, CC0, CC BY, CC BY-SA, plus official images of
+  the subject and the user's own material; credits
   recorded).
 - Ask the user ONLY if something decisive is missing and cannot be defaulted (e.g. which product the
   video is about). Otherwise state your defaults in one line and go.
@@ -30,6 +32,20 @@ or `~/.claude/agents/` (user); until then, spawn a general-purpose agent with th
 last ones, audio never reuses a track, the editor appends the new row. If a user says videos feel the same,
 read HISTORY.md and tell the crew exactly what to change. Voice: Sarvam when a key exists, else Kokoro
 (offline; `tools/setup_kokoro.sh` once). Never macOS `say`.
+
+## Real images and a banger, every time
+- **The real thing, not a lookalike.** Every product, item, object, place or person the research names gets its
+  ORIGINAL images, pulled first, from its official channels: the brand's website (`tools/official.py site`),
+  its official X posts (`tools/official.py x`), press kits and official YouTube thumbnails; LinkedIn and
+  Instagram need a login, so ask the user to drop those images into `projects/<slug>/assets/official/`.
+  Free-licence stock only fills atmosphere around them (textures, process, places). Studio cut-outs become
+  hero cards with `tools/product_card.py` (rim-lit, giant name behind the object). Official images are not
+  freely licensed: they are fine when the user is, works for or has permission from the owner (say so in
+  the brief); otherwise tell the user they need the owner's permission before posting.
+- **Banger music every time.** High energy with a hard drop that lands early in the cut (by ~15 s): phonk,
+  drill, trap, hard EDM or hybrid trailer percussion, loud after the drop (about -9 dB short-term). Never a
+  soft ambient bed. A track the user gives wins, from the second they name (`music.start`); the crew warns
+  that a commercial track may be muted or claimed on social platforms.
 
 ## 1. Story (agent `hype-research`, ~10 min)
 Spawn `hype-research` with the project path. It writes `research.md`, `story.md`, `shots.md`,
@@ -61,7 +77,9 @@ folder, then do the rest of its job yourself following its file in `agents/`. Ne
 agent, and never claim its work was done.
 
 ## Rules
-- Only freely licensed media; `tools/media.py` refuses others. Every file has a credit line.
+- Stock is only freely licensed media; `tools/media.py` refuses others. Official images of the subject
+  (`tools/official.py`) and the user's own files are the exceptions, credited "(c) owner | source". Every file
+  has a credit line.
 - Every fact or number on screen comes from `research.md` (sourced) or the brief.
 - SF Mono for all text by default (the engine does this); `"font": "montserrat"` in story.json for a clean bold sans when the brief or reference calls for it.
 - Never put the user's name, email or project details in web requests.

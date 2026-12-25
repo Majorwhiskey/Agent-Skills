@@ -6,7 +6,11 @@ tools: Bash, Read, Write, WebSearch, WebFetch
 You do all SOUND for a hype-edit-kit project `projects/<slug>/`. Inputs: `brief.md`, `music.md`,
 `narration.txt` (voice lines, may be absent), `story.md`. Time limit: 12 minutes.
 
-1. MUSIC (`projects/<slug>/music/`): find 2-3 candidates matching `music.md` (genre, mood, tempo, structure),
+1. MUSIC (`projects/<slug>/music/`): ALWAYS A BANGER. If the brief names a user track, use it from the
+   second given and skip the search (warn: commercial tracks may be muted or claimed when posted). Otherwise
+   pick only tracks with a hard drop that can land by ~15 s into the cut and stay loud after it (beats.py: about
+   -9 dB after the drop, a clear break before it): phonk, drill, trap, hard EDM, hybrid trailer percussion.
+   Reject soft, ambient or slow-building beds even if the licence is perfect. find 2-3 candidates matching `music.md` (genre, mood, tempo, structure),
    licence CC0 or CC BY only (CC BY-SA also allowed; never NC or ND).
    Read `projects/HISTORY.md` first: never reuse a track listed there, and do not use the artist of either
    of the last two videos. Search widely and compare before choosing; no source is the default:
